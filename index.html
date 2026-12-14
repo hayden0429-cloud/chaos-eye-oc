@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《混沌之眼》角色檔案館</title>
+<style>
+  :root {
+    --bg: #0c0a14;
+    --card: #1a1625;
+    --accent: #4c1d95;
+    --accent2: #7c3aed;
+    --text: #e9e5f5;
+    --muted: #a78bfa;
+    --gold: #fbbf24;
+    --border: #3b2a5a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+  }
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(180deg, #1a0f2e 0%, var(--bg) 100%);
+  }
+  header h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffffff, #e9d5ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  header p { color: var(--muted); }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    background: rgba(12,10,20,0.94);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+  }
+  nav button {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.2s;
+  }
+  nav button:hover, nav button.active {
+    background: var(--accent);
+    border-color: var(--accent2);
+    color: white;
+  }
+  .page { display: none; max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+  .page.active { display: block; }
+  h2 { color: var(--accent2); margin-bottom: 20px; font-size: 1.8rem; }
+  h3 { color: var(--gold); margin: 22px 0 10px; }
+  .box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 20px;
+  }
+  .meta { color: var(--muted); margin-bottom: 12px; }
+  .ability {
+    display: inline-block;
+    background: #1e293b;
+    color: var(--accent2);
+    padding: 4px 12px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .cost { color: #fca5a5; }
+  .relation { color: #93c5fd; }
+  footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>《混沌之眼》</h1>
+  <p>主角團詳細檔案　｜　完整設定集擴充版</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home')">總覽</button>
+  <button onclick="showPage('shion')">紫苑</button>
+  <button onclick="showPage('hiyori')">犬養日和</button>
+  <button onclick="showPage('kai')">藤立亥</button>
+  <button onclick="showPage('yuri')">霧島予里</button>
+  <button onclick="showPage('eiji')">無瑛二</button>
+  <button onclick="showPage('miyuki')">廣橋美瀾</button>
+  <button onclick="showPage('yu')">加原結</button>
+  <button onclick="showPage('minato')">傘木湊</button>
+</nav>
+
+<div id="home" class="page active">
+  <h2>主角團八人總覽</h2>
+  <div class="box">
+    <p>霧浦市舊校舍三樓最深處的「世界史準備室」是全城最安全的覺醒者據點。紫苑三百年前埋下的鎮壓楔子，加上加原結無意識散出的平穩低壓氣流，形成稜鏡儀器幾乎無法分辨的自然背景雜訊。</p>
+    <p style="margin-top:12px;">八人在這裡以最小代價守護彼此，在官方組織「稜鏡」的監控與地脈危機之間尋找共存之道。</p>
+  </div>
+</div>
+
+<div id="shion" class="page">
+  <h2>紫苑</h2>
+  <div class="box">
+    <div class="meta">超過300歲（外觀約25歲）／歷史科顧問　｜　165cm／48kg</div>
+    <span class="ability">靈魂視界（靈魂／感知系・混沌期）</span>
+    <h3>外貌</h3>
+    <p>金色長髮及腰，隨意綁低馬尾。紅色瞳孔（解放時化為暗夜銀紫），皮膚白皙，穿著寬鬆針織衫、長裙與室內拖鞋，白天撐陽傘。</p>
+    <h3>性格</h3>
+    <p>表面溫柔、迷糊、生活自理能力近乎為零，實際上活了三百年以上、與霧浦市地脈共生的古老存在，在關鍵時刻擔任守門人。</p>
+  </div>
+</div>
+
+<footer>
+  《混沌之眼》主角團詳細檔案
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
